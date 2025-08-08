@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Surprise for You ❤️</title>
+<style>
+  body {
+    background: #ffe6f2;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 80px;
+    color: #ff4d88;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 2.8em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+  }
+
+  button {
+    background-color: #ff4d88;
+    border: none;
+    color: white;
+    padding: 12px 28px;
+    font-size: 1.2em;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #e6005c;
+  }
+
+  /* Hearts */
+  .heart {
+    position: fixed;
+    font-size: 2em;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  /* Hearts floating animation */
+  @keyframes floatUp {
+    0% {
+      transform: translateY(100vh) translateX(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10vh) translateX(20px);
+      opacity: 0;
+    }
+  }
+</style>
+<script>
+  function playSong() {
+    window.open("https://www.youtube.com/watch?v=wfIAhprUwcA");
+  }
+
+  // Generate random floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+    heart.style.fontSize = (12 + Math.random() * 20) + 'px';
+    heart.innerText = '❤️';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }
+
+  // Create hearts every 400ms
+  setInterval(createHeart, 400);
+</script>
+</head>
+<body>
+  <h1>Hey! This is a little gift for you ❤️</h1>
+  <p>Hope it makes you smile and brightens your day!</p>
+  <button onclick="playSong()">Click to Play the Song 🎵</button>
+</body>
+</html>
